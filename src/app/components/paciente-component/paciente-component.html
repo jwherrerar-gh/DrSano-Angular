@@ -1,0 +1,233 @@
+<div class="container py-4">
+    <div class="card shadow-sm border-0 rounded-4 mb-4">
+        <div class="card-body bg-primary text-white rounded-4 p-4">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h2 class="fw-bold mb-1">DR SANO - Gestión de Pacientes</h2>
+                    <p class="mb-0">
+                        Sistema web para registrar, editar y eliminar pacientes.
+                    </p>
+                </div>
+
+                <div class="col-md-4 mt-3 mt-md-0">
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <div class="bg-white bg-opacity-25 rounded-3 p-3 text-center">
+                                <small>Pacientes</small>
+                                <h3 class="fw-bold mb-0">{{ listaPacientes().length }}</h3>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="bg-white bg-opacity-25 rounded-3 p-3 text-center">
+                                <small>Aforo libre</small>
+                                <h3 class="fw-bold mb-0">{{ 10 - listaPacientes().length }}</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (listaPacientes().length >= 10 && !editandoId()) {
+    <div class="alert alert-danger rounded-4">
+        <strong>Aforo completo:</strong> solo se permite registrar un máximo de 10 pacientes.
+    </div>
+    }
+
+    <div class="row g-4">
+        <!-- FORMULARIO -->
+        <div class="col-12 col-lg-4">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h4 class="fw-bold mb-1">
+                        {{ editandoId() ? 'Editar paciente' : 'Registrar paciente' }}
+                    </h4>
+                    <p class="text-muted mb-0">
+                        Complete los datos del paciente.
+                    </p>
+                </div>
+
+                <div class="card-body p-4">
+                    <form [formRoot]="pacienteFormulario">
+                        <!-- DNI -->
+                        <div class="mb-3">
+                            <label for="dni" class="form-label fw-semibold">DNI:</label>
+                            <input id="dni" type="text" class="form-control" placeholder="Ingrese DNI"
+                                [formField]="pacienteFormulario.dni" />
+
+                            @if (pacienteFormulario.dni().touched() && pacienteFormulario.dni().invalid()) {
+                            @for (error of pacienteFormulario.dni().errors(); track error) {
+                            <span class="text-danger small d-block mt-1">
+                                {{ error.message }}
+                            </span>
+                            }
+                            }
+                        </div>
+
+                        <!-- NOMBRES -->
+                        <div class="mb-3">
+                            <label for="nombres" class="form-label fw-semibold">Nombres:</label>
+                            <input id="nombres" type="text" class="form-control" placeholder="Ingrese nombres"
+                                [formField]="pacienteFormulario.nombres" />
+
+                            @if (pacienteFormulario.nombres().touched() && pacienteFormulario.nombres().invalid()) {
+                            @for (error of pacienteFormulario.nombres().errors(); track error) {
+                            <span class="text-danger small d-block mt-1">
+                                {{ error.message }}
+                            </span>
+                            }
+                            }
+                        </div>
+
+                        <!-- APELLIDOS -->
+                        <div class="mb-3">
+                            <label for="apellidos" class="form-label fw-semibold">Apellidos:</label>
+                            <input id="apellidos" type="text" class="form-control" placeholder="Ingrese apellidos"
+                                [formField]="pacienteFormulario.apellidos" />
+
+                            @if (pacienteFormulario.apellidos().touched() && pacienteFormulario.apellidos().invalid()) {
+                            @for (error of pacienteFormulario.apellidos().errors(); track error) {
+                            <span class="text-danger small d-block mt-1">
+                                {{ error.message }}
+                            </span>
+                            }
+                            }
+                        </div>
+
+                        <!-- EDAD -->
+                        <div class="mb-3">
+                            <label for="edad" class="form-label fw-semibold">Edad:</label>
+                            <input id="edad" type="number" class="form-control" placeholder="Ingrese edad"
+                                [formField]="pacienteFormulario.edad" />
+
+                            @if (pacienteFormulario.edad().touched() && pacienteFormulario.edad().invalid()) {
+                            @for (error of pacienteFormulario.edad().errors(); track error) {
+                            <span class="text-danger small d-block mt-1">
+                                {{ error.message }}
+                            </span>
+                            }
+                            }
+                        </div>
+
+                        <!-- TELÉFONO -->
+                        <div class="mb-4">
+                            <label for="telefono" class="form-label fw-semibold">Teléfono:</label>
+                            <input id="telefono" type="text" class="form-control" placeholder="Ingrese teléfono"
+                                [formField]="pacienteFormulario.telefono" />
+
+                            @if (pacienteFormulario.telefono().touched() && pacienteFormulario.telefono().invalid()) {
+                            @for (error of pacienteFormulario.telefono().errors(); track error) {
+                            <span class="text-danger small d-block mt-1">
+                                {{ error.message }}
+                            </span>
+                            }
+                            }
+                        </div>
+
+                        <!-- BOTONES -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary fw-semibold"
+                                [disabled]="pacienteFormulario().submitting() || (listaPacientes().length >= 10 && !editandoId())">
+                                {{ editandoId() ? 'Actualizar' : 'Guardar' }}
+                            </button>
+
+                            @if (editandoId()) {
+                            <button type="button" class="btn btn-outline-secondary fw-semibold" (click)="limpiar()">
+                                Cancelar
+                            </button>
+                            } @else {
+                            <button type="button" class="btn btn-outline-secondary fw-semibold" (click)="limpiar()">
+                                Limpiar
+                            </button>
+                            }
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABLA -->
+        <div class="col-12 col-lg-8">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div>
+                            <h4 class="fw-bold mb-1">Lista de pacientes</h4>
+                            <p class="text-muted mb-0">
+                                Pacientes registrados en el sistema DR SANO.
+                            </p>
+                        </div>
+
+                        <span class="badge text-bg-primary fs-6">
+                            Máximo 10 pacientes
+                        </span>
+                    </div>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>DNI</th>
+                                    <th>Paciente</th>
+                                    <th>Edad</th>
+                                    <th>Teléfono</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @for (paciente of listaPacientes(); track paciente.id) {
+                                <tr>
+                                    <td>{{ paciente.id }}</td>
+
+                                    <td>
+                                        <span class="fw-semibold">{{ paciente.dni }}</span>
+                                    </td>
+
+                                    <td>
+                                        {{ paciente.nombres }} {{ paciente.apellidos }}
+                                    </td>
+
+                                    <td>
+                                        {{ paciente.edad }} años
+                                    </td>
+
+                                    <td>
+                                        {{ paciente.telefono }}
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex justify-content-center gap-2">
+                                            <button type="button" class="btn btn-sm btn-warning fw-semibold"
+                                                (click)="cargarParaEditar(paciente)">
+                                                Editar
+                                            </button>
+
+                                            <button type="button" class="btn btn-sm btn-danger fw-semibold"
+                                                (click)="eliminar(paciente.id!)">
+                                                Eliminar
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                } @empty {
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted py-4">
+                                        No hay pacientes registrados.
+                                    </td>
+                                </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
